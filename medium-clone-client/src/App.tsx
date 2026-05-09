@@ -1,7 +1,9 @@
-import './App.css'
+import { Button } from "primereact/button";
 
-function App() {
-  return <></>
+export default function App() {
+  return (
+    <div className="p-10">
+      <Button label="Login" icon="pi pi-user" />
+    </div>
+  );
 }
-
-export default App
