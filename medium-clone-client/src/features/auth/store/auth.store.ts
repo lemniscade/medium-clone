@@ -1,15 +1,35 @@
 import { create } from "zustand";
 
+type User = {
+  id: string;
+  email: string;
+};
+
 type AuthState = {
-  token: string | null;
-  setToken: (token: string) => void;
+  user: User | null;
+  accessToken: string | null;
+  isAuthenticated: boolean;
+
+  setAuth: (user: User, token: string) => void;
   logout: () => void;
 };
 
 export const useAuthStore = create<AuthState>((set) => ({
-  token: null,
+  user: null,
+  accessToken: null,
+  isAuthenticated: false,
 
-  setToken: (token) => set({ token }),
+  setAuth: (user, token) =>
+    set({
+      user,
+      accessToken: token,
+      isAuthenticated: true,
+    }),
 
-  logout: () => set({ token: null }),
+  logout: () =>
+    set({
+      user: null,
+      accessToken: null,
+      isAuthenticated: false,
+    }),
 }));

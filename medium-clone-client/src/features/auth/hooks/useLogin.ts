@@ -1,14 +1,21 @@
 import { useMutation } from "@tanstack/react-query";
-import { login } from "../api/login";
+import { api } from "@/shared/api/axios";
+import { useAuthStore } from "../store/auth.store";
 
 export const useLogin = () => {
+  const setAuth = useAuthStore((s) => s.setAuth);
+
   return useMutation({
-    mutationFn: ({
-      email,
-      password,
-    }: {
+    mutationFn: async (data: {
       email: string;
       password: string;
-    }) => login(email, password),
+    }) => {
+      const res = await api.post("/auth/login", data);
+      return res.data;
+    },
+
+    onSuccess: (data) => {
+      setAuth(data.user, data.accessToken);
+    },
   });
 };
